@@ -14,12 +14,14 @@ import { dirname } from "node:path";
 const line =
   "Fine, I'm up — now watch me brush my teeth sitting on the closed toilet lid.";
 
+const MAX_LINE_CHARS = 160;
+
 function checkLine(value: string): void {
   if (value.trim().length === 0) {
     throw new Error("the line must not be empty");
   }
-  if (value.length > 160) {
-    throw new Error(`the line is ${value.length} characters, over the 160 cap`);
+  if (value.length > MAX_LINE_CHARS) {
+    throw new Error(`the line is ${value.length} characters, over the ${MAX_LINE_CHARS} cap`);
   }
   if (value.includes("\n")) {
     throw new Error("the line must stay on one line");
